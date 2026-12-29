@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+@theme {
+  /* Authentic Kempinski typography & color tokens (extracted from kempinski.com) */
+  --font-serif: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-sans: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-stellar-blue: #02102a;
+  --color-dark-stone: #b5a191;
+  --color-stellar-grey: #999faa;
+  --color-gallery-light: #f8f8f8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #02102a;
+    scrollbar-width: thin;
+    scrollbar-color: #b5a191 transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(181, 161, 145, 0.3);
+    color: #02102a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b5a191;
+    outline-offset: 3px;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Official Kempinski hairline editorial eyebrow */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow-rule::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Official Kempinski left-to-right underline hover animation */
+.kempinski-link {
+  position: relative;
+  display: inline-block;
+}
+
+.kempinski-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #b5a191;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kempinski-link:hover::after,
+.kempinski-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Official Kempinski rectangular secondary outlined button (zero bubbly SaaS pill feel) */
+.kempinski-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #b5a191;
+  background: transparent;
+  color: #02102a;
+  padding: 12px 26px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.kempinski-btn-outline:hover {
+  background-color: #b5a191;
+  color: #ffffff;
+}
+
+.kempinski-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #02102a;
+  background-color: #02102a;
+  color: #ffffff;
+  padding: 12px 26px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kempinski-btn-solid:hover {
+  background-color: #12264a;
+  border-color: #12264a;
+}
+
+.kempinski-btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #1e4d3b;
+  background-color: #1e4d3b;
+  color: #ffffff;
+  padding: 12px 26px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kempinski-btn-emerald:hover {
+  background-color: #163b2d;
+  border-color: #163b2d;
+}
+
+/* Composite-only pulse beacon (transform + opacity only — 60fps locked) */
+@keyframes beacon-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.beacon-ring {
+  animation: beacon-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* 60fps GPU-only continuous video-game walk & idle keyframes */
+@keyframes char-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes char-leg-a {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes char-leg-b {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes char-arm-swing {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes char-idle-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes sparkle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.94);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.char-walking {
+  animation: char-bob 0.36s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-idle {
+  animation: char-idle-breathe 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-walking .leg-a {
+  animation: char-leg-a 0.36s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.char-walking .leg-b {
+  animation: char-leg-b 0.36s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.char-walking .arm-swing {
+  animation: char-arm-swing 0.36s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.sparkle-float {
+  animation: sparkle-float 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beacon-ring,
+  .char-walking,
+  .char-idle,
+  .char-walking .leg-a,
+  .char-walking .leg-b,
+  .char-walking .arm-swing,
+  .sparkle-float {
+    animation: none !important;
+  }
+}
+
+/* Tactile Range Slider — composite-only hover scale */
+input[type="range"].kinetic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].kinetic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(2, 16, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].kinetic-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].kinetic-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(2, 16, 42, 0.28);
+  cursor: pointer;
+}
+
+/* Crisp 1-page Print / Save as PDF styling for Certificates & Board Briefs */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-document * {
+    visibility: hidden !important;
+  }
+
+  body.printing-document .print-document,
+  body.printing-document .print-document * {
+    visibility: visible !important;
+  }
+
+  body.printing-document .print-document {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px 28px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #02102a !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
